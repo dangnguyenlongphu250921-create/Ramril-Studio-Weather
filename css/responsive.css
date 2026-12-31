@@ -1,0 +1,90 @@
+/* ==========================================================================
+   RAMRIL WEATHER — Mobile-First Responsive Layout Rules
+   RAMRIL STUDIO
+   Tested breakpoints for Android smartphones, tablets, and desktop screens.
+   ========================================================================== */
+
+/* Small phones (<= 360px) */
+@media (max-width: 360px) {
+  .app-shell {
+    padding: 10px 10px 32px;
+  }
+
+  .brand-title {
+    font-size: 1.18rem;
+  }
+
+  .hero-temp {
+    font-size: 4.1rem;
+  }
+
+  .hero-stats-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .metric-card {
+    padding: 12px 10px 10px;
+  }
+}
+
+/* Large phones / small tablets (>= 540px) */
+@media (min-width: 540px) {
+  .app-shell {
+    padding: 18px 20px 44px;
+  }
+
+  .header-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header-controls {
+    border-top: none;
+    padding-top: 0;
+    justify-content: flex-end;
+  }
+
+  .hero-weather {
+    padding: 24px 24px 26px;
+  }
+
+  .hero-main-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .details-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: start;
+  }
+}
+
+/* Tablets & Desktop (>= 840px) */
+@media (min-width: 840px) {
+  .app-shell {
+    padding: 24px 28px 56px;
+  }
+
+  .regions-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .hour-card {
+    flex: 0 0 118px;
+  }
+
+  .dashboard-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+    gap: 16px;
+    align-items: start;
+  }
+}
