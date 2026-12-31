@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="RAMRIL WEATHER — Nền tảng theo dõi thời tiết tự động theo phong cách Cyber Graphic. Địa phương mặc định: Tân Long, Cần Thơ, Việt Nam." />
+  <title>RAMRIL WEATHER // RAMRIL STUDIO</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+
+  <!-- Display & Monospace Fonts (graceful system fallbacks when offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="site-header" role="banner">
+      <div class="hazard-strip" aria-hidden="true"></div>
+      <div class="header-inner">
+        <div class="brand-block">
+          <div class="brand-mark-wrap">
+            <span class="brand-slash" aria-hidden="true"></span>
+            <div>
+              <h1 class="brand-title">RAMRIL WEATHER</h1>
+              <span class="brand-studio">RAMRIL STUDIO</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="status-group">
+            <span id="status-pill" class="status-pill" data-status="loading" role="status" aria-live="polite">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="status-text">LOADING</span>
+            </span>
+            <span class="updated-readout" id="header-updated" aria-label="Thời gian cập nhật">--:-- // --/--/----</span>
+          </div>
+
+          <button type="button" id="retry-btn" class="btn-retry" aria-label="Tải lại dữ liệu thời tiết">
+            <span class="btn-retry__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                <polyline points="21 3 21 9 15 9" />
+              </svg>
+            </span>
+            <span>RETRY</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- STATUS / CACHE / OFFLINE / ERROR NOTICE -->
+    <div id="notice-bar" class="notice-bar" role="alert" hidden>
+      <span class="notice-bar__tag">SYS.MSG</span>
+      <span id="notice-text"></span>
+    </div>
+
+    <main id="main-content">
+      <!-- MAIN LOCAL WEATHER HERO -->
+      <section class="hero-weather" aria-labelledby="location-name">
+        <div class="hero-top-row">
+          <div>
+            <p class="location-kicker">PRIMARY NODE // ASIA/HO_CHI_MINH</p>
+            <h2 id="location-name" class="location-name">TÂN LONG</h2>
+            <p id="location-sub" class="location-sub">Cần Thơ, Việt Nam</p>
+            <span id="location-coords" class="location-coords">9°31′29″N · 105°40′17″E</span>
+          </div>
+          <span class="hero-sys-badge">VN-CT</span>
+        </div>
+
+        <div class="hero-main-grid">
+          <div class="hero-temp-block" data-flash>
+            <span id="hero-temp" class="hero-temp">--</span>
+            <span class="hero-temp-unit">°C</span>
+          </div>
+
+          <div class="hero-condition-panel">
+            <div class="hero-wx-row">
+              <div id="hero-icon" aria-hidden="true">
+                <svg class="wx-icon wx-icon--hero" viewBox="0 0 32 32" fill="none">
+                  <polygon points="16,4 28,16 16,28 4,16" stroke="currentColor" stroke-width="2.2" />
+                </svg>
+              </div>
+              <div>
+                <p id="hero-condition" class="hero-condition">Đang tải...</p>
+                <span id="hero-code-tag" class="hero-code-tag">SYNCING</span>
+              </div>
+            </div>
+
+            <div class="hero-stats-strip">
+              <div class="hero-stat">
+                <span class="hero-stat__label">CẢM NHẬN</span>
+                <span id="hero-feels" class="hero-stat__val" data-flash>--°C</span>
+              </div>
+              <div class="hero-stat">
+                <span class="hero-stat__label">CAO NHẤT</span>
+                <span id="hero-high" class="hero-stat__val" data-flash>--°</span>
+              </div>
+              <div class="hero-stat">
+                <span class="hero-stat__label">THẤP NHẤT</span>
+                <span id="hero-low" class="hero-stat__val" data-flash>--°</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WEATHER DETAILS -->
+      <section class="section-block" aria-labelledby="details-heading">
+        <div class="section-head">
+          <div class="section-head__left">
+            <span class="section-index">01</span>
+            <h2 id="details-heading" class="section-title">WEATHER DETAILS</h2>
+          </div>
+          <span class="section-meta">TELEMETRY</span>
+        </div>
+
+        <div class="details-grid">
+          <article class="metric-card">
+            <div class="metric-card__top">
+              <span class="metric-card__label">HUMIDITY</span>
+              <span class="metric-card__id">HMD</span>
+            </div>
+            <div id="detail-humidity" class="metric-card__value" data-flash>--%</div>
+            <div class="metric-card__sub">Độ ẩm tương đối</div>
+            <div class="bar-track" aria-hidden="true">
+              <div id="detail-humidity-bar" class="bar-fill bar-fill--white"></div>
+            </div>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-card__top">
+              <span class="metric-card__label">WIND</span>
+              <span class="metric-card__id">WND</span>
+            </div>
+            <div id="detail-wind" class="metric-card__value" data-flash>-- km/h</div>
+            <div class="metric-card__sub">
+              <span id="detail-wind-arrow" class="wind-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="12,2 20,21 12,16 4,21" />
+                </svg>
+              </span>
+              <span id="detail-wind-dir">--</span>
+            </div>
+            <div class="bar-track" aria-hidden="true">
+              <div class="bar-fill bar-fill--fuchsia" style="width: 100%"></div>
+            </div>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-card__top">
+              <span class="metric-card__label">UV INDEX</span>
+              <span class="metric-card__id">UVI</span>
+            </div>
+            <div id="detail-uv" class="metric-card__value" data-flash>--</div>
+            <div class="metric-card__sub">
+              <span id="detail-uv-label" class="uv-badge" data-level="unknown">NO DATA</span>
+            </div>
+            <div class="bar-track" aria-hidden="true">
+              <div id="detail-uv-bar" class="bar-fill"></div>
+            </div>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-card__top">
+              <span class="metric-card__label">RAIN PROB</span>
+              <span class="metric-card__id">PCP</span>
+            </div>
+            <div id="detail-rain" class="metric-card__value" data-flash>--%</div>
+            <div id="detail-rain-max" class="metric-card__sub">MAX NGÀY: --</div>
+            <div class="bar-track" aria-hidden="true">
+              <div id="detail-rain-bar" class="bar-fill"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- HOURLY FORECAST -->
+      <section class="section-block" aria-labelledby="hourly-heading">
+        <div class="section-head">
+          <div class="section-head__left">
+            <span class="section-index">02</span>
+            <h2 id="hourly-heading" class="section-title">HOURLY FORECAST</h2>
+          </div>
+          <span class="section-meta">24H // SCROLL &rarr;</span>
+        </div>
+
+        <div id="hourly-list" class="hourly-scroll" role="list" aria-label="Dự báo thời tiết theo giờ">
+          <div class="skeleton-box" style="flex: 1; min-width: 100%;"></div>
+        </div>
+      </section>
+
+      <!-- VIETNAM REGIONS -->
+      <section class="section-block" aria-labelledby="regions-heading">
+        <div class="section-head">
+          <div class="section-head__left">
+            <span class="section-index">03</span>
+            <h2 id="regions-heading" class="section-title">VIETNAM REGIONS</h2>
+          </div>
+          <span class="section-meta">MEAN OF SAMPLE CITIES</span>
+        </div>
+
+        <div id="regions-grid" class="regions-grid">
+          <div class="skeleton-box"></div>
+          <div class="skeleton-box"></div>
+          <div class="skeleton-box"></div>
+        </div>
+
+        <p class="region-disclaimer">
+          LƯU Ý: Nhiệt độ hiển thị ở từng miền là giá trị trung bình của nhóm thành phố đại diện có dữ liệu hợp lệ
+          (Tổng nhiệt độ / Số thành phố hợp lệ; không tính dữ liệu thiếu/lỗi thành 0), không phải nhiệt độ chính thức
+          của toàn bộ miền.
+        </p>
+      </section>
+
+      <!-- SUN INFORMATION -->
+      <section class="section-block" aria-labelledby="sun-heading">
+        <div class="section-head">
+          <div class="section-head__left">
+            <span class="section-index">04</span>
+            <h2 id="sun-heading" class="section-title">SUN INFORMATION</h2>
+          </div>
+          <span class="section-meta">SOLAR CYCLE</span>
+        </div>
+
+        <div class="sun-panel">
+          <div class="sun-endpoints">
+            <div class="sun-point">
+              <p class="sun-point__label">SUNRISE</p>
+              <p id="sunrise-time" class="sun-point__time" data-flash>--:--</p>
+            </div>
+            <div class="sun-point sun-point--end">
+              <p class="sun-point__label">SUNSET</p>
+              <p id="sunset-time" class="sun-point__time" data-flash>--:--</p>
+            </div>
+          </div>
+
+          <div class="sun-progress-wrap" aria-label="Tiến trình ban ngày">
+            <div class="sun-track">
+              <div id="daylight-progress" class="sun-fill"></div>
+              <div id="daylight-marker" class="sun-marker"></div>
+            </div>
+          </div>
+
+          <div class="sun-footer-meta">
+            <span id="daylight-meta">Đang tính toán chu kỳ ban ngày...</span>
+            <span id="daylight-pct" class="sun-pct">--%</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <div>
+          <p class="footer-brand">RAMRIL STUDIO</p>
+          <p class="footer-tagline">BUILD ONCE. RUN AUTOMATICALLY.</p>
+        </div>
+
+        <div class="footer-kv">
+          <span>NGUỒN DỮ LIỆU: <a id="footer-source" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo (CC BY 4.0)</a></span>
+          <span>CẬP NHẬT GẦN NHẤT: <strong id="footer-updated">--:-- // --/--/----</strong></span>
+          <span>CHU KỲ TỰ ĐỘNG: <strong id="footer-cycle">AUTO // 20 MIN</strong></span>
+        </div>
+
+        <p class="footer-note">
+          Hoạt động trực tiếp trên GitHub Pages (không backend, không API key). Trình duyệt không chạy JavaScript khi
+          đóng trang; website sẽ tự động kiểm tra độ mới và cập nhật ngay khi mở lại, quay lại tab hoặc có mạng trở lại.
+        </p>
+      </div>
+      <div class="hazard-strip" aria-hidden="true"></div>
+    </footer>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
